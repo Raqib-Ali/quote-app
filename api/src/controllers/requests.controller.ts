@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import * as service from "../services/request.service";
-import { idSchema } from "../schema/request.schema";
+import { idSchema, requestSchema } from "../schema/request.schema";
 
 export const list = async (req: Request, res: Response) => {
   const { category } = req.query;
@@ -17,7 +17,7 @@ export const findById = async (req: Request, res: Response) => {
 };
 
 export const create = async (req: Request, res: Response) => {
-  const data = req.body;
+  const data = requestSchema.parse(req.body);
   res.status(201).json(await service.addRequest(data));
 };
 
