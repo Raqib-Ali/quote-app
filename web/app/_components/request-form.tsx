@@ -6,7 +6,7 @@ import { categories } from "@/lib/types";
 import { addRequest } from "../actions";
 
 // 16px text on phones stops iOS zooming in on focus
-const inputClass =
+export const inputClass =
   "mt-1 min-h-11 w-full rounded-lg border border-foreground/20 bg-background px-3 py-2 text-base font-normal md:text-sm";
 
 export function RequestForm({ onSaved }: { onSaved?: () => void }) {

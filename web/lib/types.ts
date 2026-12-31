@@ -13,5 +13,12 @@ export type ServiceRequest = {
   budgetAed: number;
   city: string;
   createdAt: string;
-  _count?: { quotes: number };
+  quotes: Quote[];
+};
+
+export type Quote = {
+  id: number;
+  providerName: string;
+  amountAed: number;
+  createdAt: string;
 };

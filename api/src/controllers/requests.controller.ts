@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import * as service from "../services/request.service";
-import { idSchema, requestSchema } from "../schema/request.schema";
+import { idSchema, quoteSchema, requestSchema } from "../schema/request.schema";
 
 export const list = async (req: Request, res: Response) => {
   const { category } = req.query;
@@ -21,7 +21,32 @@ export const create = async (req: Request, res: Response) => {
   res.status(201).json(await service.addRequest(data));
 };
 
-export const addQuote = (req: Request, res: Response) => {
-  const id = req.params.id;
-  res.json();
+export const addQuote = async (req: Request, res: Response) => {
+  const id = idSchema.parse(req.params.id);
+  const data = quoteSchema.parse(req.body);
+  const quote = await service.addQuote(id, data);
+  if (!quote) {
+    res.status(404).json({ message: "Request not found" });
+    return;
+  }
+  res.status(201).json(quote);
+};
+
+export const remove = async (req: Request, res: Response) => {
+  const id = idSchema.parse(req.params.id);
+  if (!(await service.deleteRequest(id))) {
+    res.status(404).json({ message: "Request not found" });
+    return;
+  }
+  res.json({ message: "Request deleted" });
+};
+
+export const deleteQuote = async (req: Request, res: Response) => {
+  const id = idSchema.parse(req.params.id);
+  const quoteId = idSchema.parse(req.params.quoteId);
+  if (!(await service.deleteQuote(id, quoteId))) {
+    res.status(404).json({ message: "Quote not found" });
+    return;
+  }
+  res.json({ message: "Quote deleted" });
 };

@@ -1,5 +1,8 @@
 import Link from "next/link";
 import type { ServiceRequest } from "@/lib/types";
+import { deleteQuote, deleteRequest } from "../actions";
+import { DeleteButton } from "./delete-button";
+import { QuoteDrawer } from "./quote-drawer";
 
 const money = new Intl.NumberFormat("en-AE", {
   style: "currency",
@@ -15,7 +18,7 @@ export function RequestList({ requests }: { requests: ServiceRequest[] }) {
   return (
     <ul className="space-y-3">
       {requests.map((request) => {
-        const quotes = request._count?.quotes ?? 0;
+        const { quotes } = request;
         return (
           <li
             key={request.id}
@@ -37,9 +40,53 @@ export function RequestList({ requests }: { requests: ServiceRequest[] }) {
               <time dateTime={request.createdAt}>
                 {date.format(new Date(request.createdAt))}
               </time>
-              <span className="ml-auto">
-                {quotes} {quotes === 1 ? "quote" : "quotes"}
-              </span>
+            </div>
+            {quotes.length === 0 ? (
+              <p className="mt-3 text-sm text-foreground/60">No quotes yet</p>
+            ) : (
+              <details className="mt-1 text-sm">
+                <summary className="min-h-11 cursor-pointer content-center font-medium">
+                  {quotes.length} {quotes.length === 1 ? "quote" : "quotes"}
+                </summary>
+                <ul className="divide-y divide-foreground/10 border-t border-foreground/10">
+                  {quotes.map((quote) => (
+                    <li
+                      key={quote.id}
+                      className="flex items-center gap-3 py-2"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="break-words">{quote.providerName}</p>
+                        <time
+                          dateTime={quote.createdAt}
+                          className="text-xs text-foreground/60"
+                        >
+                          {date.format(new Date(quote.createdAt))}
+                        </time>
+                      </div>
+                      <span className="shrink-0 font-medium">
+                        {money.format(quote.amountAed)}
+                      </span>
+                      <DeleteButton
+                        action={deleteQuote.bind(null, request.id, quote.id)}
+                        label={`Delete quote from ${quote.providerName}`}
+                        confirmText={`Delete the quote from ${quote.providerName}?`}
+                        successText="Quote deleted."
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            <div className="mt-3 flex items-center gap-3">
+              <div className="flex-1">
+                <QuoteDrawer requestId={request.id} title={request.title} />
+              </div>
+              <DeleteButton
+                action={deleteRequest.bind(null, request.id)}
+                label={`Delete request ${request.title}`}
+                confirmText={`Delete "${request.title}" and all its quotes?`}
+                successText="Request deleted."
+              />
             </div>
           </li>
         );
