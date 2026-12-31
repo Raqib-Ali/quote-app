@@ -1,5 +1,5 @@
-import { prisma } from "../../lib/prisma";
-import { RequestInput, QuoteInput, IdInput } from "../schema/request.schema";
+import { prisma } from "../../lib/prisma.js";
+import { RequestInput, QuoteInput, IdInput } from "../schema/request.schema.js";
 
 export const listRequests = async (category: string | undefined) => {
   const requests = await prisma.request.findMany({

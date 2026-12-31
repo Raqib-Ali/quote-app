@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import * as service from "../services/request.service";
-import { idSchema, quoteSchema, requestSchema } from "../schema/request.schema";
+import * as service from "../services/request.service.js";
+import { idSchema, quoteSchema, requestSchema } from "../schema/request.schema.js";
 
 export const list = async (req: Request, res: Response) => {
   const { category } = req.query;
