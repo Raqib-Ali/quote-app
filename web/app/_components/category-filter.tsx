@@ -18,7 +18,7 @@ export function CategoryFilter({ category }: { category: string }) {
           value ? `/?${new URLSearchParams({ category: value })}` : "/",
         );
       }}
-      className="rounded-lg border border-foreground/20 bg-background px-3 py-1.5 text-sm"
+      className="rounded-lg border border-foreground/20 bg-background min-h-11 w-full px-3 py-2 text-base sm:w-auto md:text-sm"
     >
       <option value="">All categories</option>
       {categories.map((name) => (

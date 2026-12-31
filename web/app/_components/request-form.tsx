@@ -5,10 +5,11 @@ import { toast } from "sonner";
 import { categories } from "@/lib/types";
 import { addRequest } from "../actions";
 
+// 16px text on phones stops iOS zooming in on focus
 const inputClass =
-  "mt-1 w-full rounded-lg border border-foreground/20 bg-background px-3 py-2 text-sm font-normal";
+  "mt-1 min-h-11 w-full rounded-lg border border-foreground/20 bg-background px-3 py-2 text-base font-normal md:text-sm";
 
-export function RequestForm() {
+export function RequestForm({ onSaved }: { onSaved?: () => void }) {
   const [saving, setSaving] = useState(false);
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -22,6 +23,7 @@ export function RequestForm() {
     } else {
       form.reset();
       toast.success("Request added.");
+      onSaved?.();
     }
     setSaving(false);
   }
@@ -29,7 +31,7 @@ export function RequestForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-xl border border-foreground/10 p-5 text-sm font-medium"
+      className="space-y-4 rounded-xl border border-foreground/10 p-4 text-sm md:p-5 font-medium"
     >
       <h2 className="text-lg font-semibold">New request</h2>
       <label className="block">
@@ -39,6 +41,7 @@ export function RequestForm() {
           required
           minLength={3}
           maxLength={100}
+          enterKeyHint="next"
           placeholder="Fix leaking kitchen tap"
           className={inputClass}
         />
@@ -59,6 +62,8 @@ export function RequestForm() {
         <input
           name="budgetAed"
           type="number"
+          inputMode="numeric"
+          enterKeyHint="next"
           required
           min={1}
           max={1_000_000}
@@ -73,6 +78,8 @@ export function RequestForm() {
           required
           minLength={2}
           maxLength={50}
+          autoComplete="address-level2"
+          enterKeyHint="send"
           placeholder="Dubai"
           className={inputClass}
         />
@@ -80,7 +87,7 @@ export function RequestForm() {
       <button
         type="submit"
         disabled={saving}
-        className="w-full rounded-lg bg-foreground px-4 py-2 text-background disabled:opacity-50"
+        className="min-h-11 w-full rounded-lg bg-foreground px-4 py-2 text-base md:text-sm text-background disabled:opacity-50"
       >
         {saving ? "Adding…" : "Add request"}
       </button>

@@ -84,12 +84,12 @@ export function EmptyState({ category }: { category: string }) {
       <p className="mt-1 text-sm text-foreground/60">
         {category
           ? "Try another category or show everything."
-          : "Add your first request using the form."}
+          : "Add your first request to get started."}
       </p>
       {category && (
         <Link
           href="/"
-          className="mt-4 inline-block text-sm font-medium underline"
+          className="mt-2 inline-flex min-h-11 items-center text-sm font-medium underline"
         >
           Show all requests
         </Link>
